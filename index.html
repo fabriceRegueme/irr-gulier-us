@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes verbes irréguliers anglais</title>
+<meta name="claude:search" content="Page de révision des verbes irréguliers anglais pour francophones. Dix leçons de 5 verbes, matin et midi du lundi au vendredi, avec traduction, prononciation simplifiée et phrase d’exemple. Un bouton audio prononce les formes en anglais et un mode test les cache. Présentation façon cahier d’écolier.">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fcfdff;--line:#d9def2;--ink:#1d2a72;--soft:#59628f;--red:#c9354a;--hi:#fff1a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151a30;--line:#2a3256;--ink:#e3e8ff;--soft:#a5aed8;--red:#ff7b8c;--hi:#4d4618}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151a30;--line:#2a3256;--ink:#e3e8ff;--soft:#a5aed8;--red:#ff7b8c;--hi:#4d4618}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);color:var(--ink);font:16px/32px Andika,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 48px 22px;border-left:2px solid var(--red);margin-left:max(12px,calc(50% - 320px))}
+h1{font-size:28px;line-height:32px;margin:0 0 16px}
+p{margin:0 0 16px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:2px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+article{background:var(--bg);margin:16px 0;border-bottom:2px solid var(--red);padding-bottom:12px}
+h2{font-size:22px;margin:0;line-height:32px}
+h2 span{font-size:16px;font-weight:400;color:var(--soft);margin-left:10px}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f div{min-width:0}
+small{display:block;color:var(--soft);font-size:13px;line-height:20px}
+b{font-size:18px}
+.say{font-size:14px;line-height:24px;margin:2px 0 8px}
+.ex{margin:8px 0 0;color:var(--ink)}.ex i{color:var(--soft)}
+em{display:block;font-style:normal;color:var(--red);font-size:14px;line-height:22px}
+.hide{border:0;padding:0 4px;background:var(--hi);width:100%;text-align:left;border-radius:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mes verbes irréguliers</h1>
+<p id="info"></p>
+<nav id="days" aria-label="Jour"></nav>
+<nav id="slots" aria-label="Moment"></nav>
+<nav><button id="test" aria-pressed="false">Me tester</button></nav>
+<section id="list"></section>
+</main>
+<script>
+// base|prononciation|prétérit|prononciation|participe|prononciation|français
+const D=`be|bi|was / were|woz / weur|been|bine|être
+have|hav|had|had|had|had|avoir
+do|dou|did|dide|done|deune|faire
+go|gô-ou|went|ouènt|gone|gonne|aller
+say|sèï|said|sèd|said|sèd|dire
+make|mèïk|made|mèïd|made|mèïd|fabriquer, faire
+get|guètt|got|gotte|got|gotte|obtenir
+take|tèïk|took|touk|taken|tèï-keunn|prendre
+come|keum|came|kèïm|come|keum|venir
+see|si|saw|sô|seen|sine|voir
+know|nô-ou|knew|niou|known|nô-oune|savoir, connaître
+think|thinnk|thought|thôt|thought|thôt|penser
+give|guiv|gave|guèïv|given|guiveunn|donner
+find|faïnnd|found|faound|found|faound|trouver
+tell|tèl|told|tôld|told|tôld|raconter, dire à
+become|bi-keum|became|bi-kèïm|become|bi-keum|devenir
+leave|liv|left|lèft|left|lèft|quitter, laisser
+feel|fil|felt|fèlt|felt|fèlt|ressentir
+put|pout|put|pout|put|pout|mettre
+bring|brinng|brought|brôt|brought|brôt|apporter
+begin|bi-guine|began|bi-gane|begun|bi-geunn|commencer
+keep|kip|kept|kèpt|kept|kèpt|garder
+hold|hôld|held|hèld|held|hèld|tenir
+write|raït|wrote|rôt|written|riteunn|écrire
+stand|stand|stood|stoud|stood|stoud|être debout
+hear|hi-eur|heard|heurd|heard|heurd|entendre
+let|lètt|let|lètt|let|lètt|laisser, permettre
+mean|mine|meant|mènt|meant|mènt|vouloir dire
+set|sètt|set|sètt|set|sètt|régler, poser
+meet|mit|met|mètt|met|mètt|rencontrer
+run|reunn|ran|rane|run|reunn|courir
+pay|pèï|paid|pèïd|paid|pèïd|payer
+sit|sitt|sat|satt|sat|satt|être assis
+speak|spik|spoke|spôk|spoken|spô-keunn|parler
+read|rid|read|rèd|read|rèd|lire
+grow|grô|grew|grou|grown|grône|grandir, pousser
+lose|louz|lost|lost|lost|lost|perdre
+fall|fôl|fell|fèl|fallen|fô-leunn|tomber
+send|sènd|sent|sènt|sent|sènt|envoyer
+build|bild|built|bilt|built|bilt|construire
+buy|baï|bought|bôt|bought|bôt|acheter
+eat|it|ate|èt / èït|eaten|i-teunn|manger
+drink|drinnk|drank|drannk|drunk|dreunnk|boire
+sleep|slip|slept|slèpt|slept|slèpt|dormir
+drive|draïv|drove|drôv|driven|driveunn|conduire
+sell|sèl|sold|sôld|sold|sôld|vendre
+break|brèïk|broke|brôk|broken|brô-keunn|casser
+choose|tchouz|chose|tchôz|chosen|tchô-zeunn|choisir
+wear|ouèr|wore|ouôr|worn|ouôrn|porter (un vêtement)
+win|ouinn|won|oueunn|won|oueunn|gagner`.split('\n').map(l=>l.split('|'));
+const E=`I am at home.|Je suis à la maison.
+She had a red car.|Elle avait une voiture rouge.
+I did my homework.|J’ai fait mes devoirs.
+We went to the market.|Nous sommes allés au marché.
+He said hello.|Il a dit bonjour.
+She made a cake.|Elle a fait un gâteau.
+I got your message.|J’ai reçu ton message.
+He took the bus.|Il a pris le bus.
+They came early.|Ils sont venus tôt.
+I saw a film.|J’ai vu un film.
+I know this song.|Je connais cette chanson.
+I thought about you.|J’ai pensé à toi.
+She gave me a book.|Elle m’a donné un livre.
+I found my keys.|J’ai trouvé mes clés.
+He told me a story.|Il m’a raconté une histoire.
+She became a nurse.|Elle est devenue infirmière.
+We left at noon.|Nous sommes partis à midi.
+I felt tired.|Je me sentais fatigué.
+Put it on the table.|Pose-le sur la table.
+He brought some bread.|Il a apporté du pain.
+The film began late.|Le film a commencé en retard.
+She kept the secret.|Elle a gardé le secret.
+He held my hand.|Il m’a tenu la main.
+I wrote a letter.|J’ai écrit une lettre.
+We stood in line.|Nous avons fait la queue.
+I heard a noise.|J’ai entendu un bruit.
+Let me help you.|Laisse-moi t’aider.
+What does it mean?|Qu’est-ce que ça veut dire ?
+She set the alarm.|Elle a réglé le réveil.
+I met him yesterday.|Je l’ai rencontré hier.
+He ran to the station.|Il a couru à la gare.
+I paid the bill.|J’ai payé la facture.
+We sat by the window.|Nous étions assis près de la fenêtre.
+She spoke to the teacher.|Elle a parlé au professeur.
+I read the news yesterday.|J’ai lu les nouvelles hier.
+The children have grown.|Les enfants ont grandi.
+I lost my umbrella.|J’ai perdu mon parapluie.
+He fell off his bike.|Il est tombé de son vélo.
+She sent an email.|Elle a envoyé un e-mail.
+They built a house.|Ils ont construit une maison.
+I bought two tickets.|J’ai acheté deux billets.
+We ate at eight.|Nous avons mangé à huit heures.
+He drank some water.|Il a bu de l’eau.
+Did you sleep well?|As-tu bien dormi ?
+She drove to Paris.|Elle a conduit jusqu’à Paris.
+They sold their car.|Ils ont vendu leur voiture.
+I broke a glass.|J’ai cassé un verre.
+You chose well.|Tu as bien choisi.
+He wore a blue shirt.|Il portait une chemise bleue.
+We won the match.|Nous avons gagné le match.`.split('\n').map(l=>l.split('|'));
+const J=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'],S=['6h30','12h30'];
+const now=new Date(),wd=now.getDay(),weekend=wd===0||wd===6;
+let day=weekend?0:wd-1,slot=!weekend&&now.getHours()*60+now.getMinutes()>=750?1:0,test=false;
+const $=id=>document.getElementById(id);
+$('info').textContent=weekend?'C’est le week-end : repos, ou révision libre si tu veux.':'5 verbes le matin, 5 à midi. La leçon du moment est ouverte.';
+function tabs(el,names,cur,pick){el.replaceChildren(...names.map((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{pick(i);draw()};return b}))}
+function draw(){
+tabs($('days'),J,day,i=>day=i);tabs($('slots'),S,slot,i=>slot=i);
+const start=(day*2+slot)*5;
+$('list').innerHTML=D.slice(start,start+5).map((v,k)=>`<article><h2>${v[6]}<span>leçon ${day*2+slot+1}</span></h2><button class="say" data-v="${v[0]==='read'?'read, red, red':[v[0],v[2].replace(' / ',', '),v[4]].join(', ')}">🔊 Écouter</button><div class="f">${[['Base',0],['Prétérit',2],['Participe passé',4]].map(([t,i])=>`<div><small>${t}</small>${test?'<button class="hide">Voir</button>':''}<span ${test?'hidden':''}><b>${v[i]}</b><em>${v[i+1]}</em></span></div>`).join('')}</div>${test?'':`<p class="ex">${E[start+k][0]} <button class="say" data-v="${E[start+k][0]}" aria-label="Écouter la phrase">🔊</button><br><i>${E[start+k][1]}</i></p>`}</article>`).join('');
+$('list').querySelectorAll('.hide').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
+$('list').querySelectorAll('.say').forEach(b=>b.onclick=()=>speak(b.dataset.v));
+}
+function speak(text){
+if(!('speechSynthesis' in window)){$('info').textContent='L’audio n’est pas disponible sur ce navigateur.';return}
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(text);
+u.lang='en-GB';u.rate=.75;
+const voice=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-')==='en-GB');
+if(voice)u.voice=voice;
+speechSynthesis.speak(u);
+}
+$('test').onclick=e=>{test=!test;e.target.setAttribute('aria-pressed',test);draw()};
+draw();
+</script>
+</body>
+</html>

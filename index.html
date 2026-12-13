@@ -46,7 +46,7 @@ article{position:relative}article h2{padding-right:125px;margin-bottom:14px}arti
 <p id="info"></p>
 <nav id="days" aria-label="Jour"></nav>
 <nav id="slots" aria-label="Moment"></nav>
-<nav><button id="test" aria-pressed="false">Me tester</button></nav>
+<nav><button id="test" aria-pressed="false">Me tester</button><button id="rev" aria-pressed="false">À réviser</button></nav>
 <section id="list"></section>
 </main>
 <script>
@@ -155,12 +155,19 @@ const J=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'],S=['6h30','12h30'];
 const now=new Date(),wd=now.getDay(),weekend=wd===0||wd===6;
 let day=weekend?0:wd-1,slot=!weekend&&now.getHours()*60+now.getMinutes()>=750?1:0,test=false;
 const $=id=>document.getElementById(id);
+let review=false,marked=new Set();
+try{marked=new Set(JSON.parse(localStorage.getItem('revoir')||'[]'))}catch(e){}
 $('info').textContent=weekend?'C’est le week-end : repos, ou révision libre si tu veux.':'5 verbes le matin, 5 à midi. La leçon du moment est ouverte.';
-function tabs(el,names,cur,pick){el.replaceChildren(...names.map((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{pick(i);draw()};return b}))}
+function tabs(el,names,cur,pick){el.replaceChildren(...names.map((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{review=false;pick(i);draw()};return b}))}
 function draw(){
 tabs($('days'),J,day,i=>day=i);tabs($('slots'),S,slot,i=>slot=i);
 const start=(day*2+slot)*5;
-$('list').innerHTML=D.slice(start,start+5).map((v,k)=>`<article><h2>${v[6]}<span>leçon ${day*2+slot+1}</span></h2><button class="say" data-v="${v[0]==='read'?'read, red, red':[v[0],v[2].replace(' / ',', '),v[4]].join(', ')}">🔊 Écouter</button><div class="f">${[['Base',0],['Prétérit',2],['Participe passé',4]].map(([t,i])=>`<div><small>${t}</small>${test?'<button class="hide">Voir</button>':''}<span ${test?'hidden':''}><b>${v[i]}</b><em>${v[i+1]}</em></span></div>`).join('')}</div>${test?'':`<p class="ex">${E[start+k][0]} <button class="say" data-v="${E[start+k][0]}" aria-label="Écouter la phrase">🔊</button><br><i>${E[start+k][1]}</i></p>`}</article>`).join('');
+const ids=review?[...marked].sort((a,b)=>a-b):[0,1,2,3,4].map(i=>start+i);
+$('rev').textContent=`À réviser (${marked.size})`;$('rev').setAttribute('aria-pressed',review);
+if(review)document.querySelectorAll('#days button,#slots button').forEach(b=>b.setAttribute('aria-pressed',false));
+$('list').innerHTML=ids.map(n=>[D[n],n-start]).map(([v,k])=>`<article><h2>${v[6]}<span>leçon ${Math.floor((start+k)/5)+1}</span></h2><button class="say" data-v="${v[0]==='read'?'read, red, red':[v[0],v[2].replace(' / ',', '),v[4]].join(', ')}">🔊 Écouter</button><div class="f">${[['Base',0],['Prétérit',2],['Participe passé',4]].map(([t,i])=>`<div><small>${t}</small>${test?'<button class="hide">Voir</button>':''}<span ${test?'hidden':''}><b>${v[i]}</b><em>${v[i+1]}</em></span></div>`).join('')}</div>${test?'':`<p class="ex">${E[start+k][0]} <button class="say" data-v="${E[start+k][0]}" aria-label="Écouter la phrase">🔊</button><br><i>${E[start+k][1]}</i></p>`}<button class="mark" data-n="${start+k}" aria-pressed="${marked.has(start+k)}">${marked.has(start+k)?'★ À réviser':'☆ Marquer à réviser'}</button></article>`).join('');
+if(!ids.length)$('list').innerHTML='<p>Aucun verbe à réviser. Touche « ☆ Marquer à réviser » sous un verbe pour le retrouver ici.</p>';
+$('list').querySelectorAll('.mark').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;marked.has(n)?marked.delete(n):marked.add(n);try{localStorage.setItem('revoir',JSON.stringify([...marked]))}catch(e){}draw()});
 $('list').querySelectorAll('.hide').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
 $('list').querySelectorAll('.say').forEach(b=>b.onclick=()=>speak(b.dataset.v));
 }
@@ -173,6 +180,7 @@ const voice=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-')==='en-GB
 if(voice)u.voice=voice;
 speechSynthesis.speak(u);
 }
+$('rev').onclick=()=>{review=!review;draw()};
 $('test').onclick=e=>{test=!test;e.target.setAttribute('aria-pressed',test);draw()};
 draw();
 </script>

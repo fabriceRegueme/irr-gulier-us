@@ -38,15 +38,25 @@ button{min-height:44px;touch-action:manipulation}
 @media (min-width:700px){body{font-size:18px}main{max-width:980px;margin:0 auto;padding:24px 28px 56px}#list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}b{font-size:20px}}
 article{position:relative}article h2{padding-right:125px;margin-bottom:14px}article>.say{position:absolute;top:-6px;right:0;margin:0}
 .ex{position:relative;padding-right:56px;min-height:48px;line-height:26px}.ex .say{position:absolute;right:0;top:4px;margin:0}
+.mark,.mark[aria-pressed="true"]{border:0;background:none;color:var(--red);font-size:24px;line-height:28px;min-width:44px;padding:0;vertical-align:middle}.mark+span{margin-left:0}
+h2 span{margin-right:4px}
+.mark{position:relative;top:-1mm}
+.bar{width:fit-content;max-width:100%}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px}
+.row nav{margin:0;flex-wrap:nowrap}
+.row #slots{display:flex}
+.row nav:last-child{margin-left:auto}
+@media (max-width:430px){.bar{width:auto}.row{gap:4px}.row nav{gap:4px}.row button{padding:2px 6px;font-size:14px}}
 </style>
 </head>
 <body>
 <main>
 <h1>Mes verbes irréguliers</h1>
 <p id="info"></p>
+<div class="bar">
 <nav id="days" aria-label="Jour"></nav>
-<nav id="slots" aria-label="Moment"></nav>
-<nav><button id="test" aria-pressed="false">Me tester</button><button id="rev" aria-pressed="false">À réviser</button></nav>
+<div class="row"><nav id="slots" aria-label="Moment"></nav><nav><button id="test" aria-pressed="false">Me tester</button><button id="rev" aria-pressed="false">À réviser</button></nav></div>
+</div>
 <section id="list"></section>
 </main>
 <script>
@@ -165,8 +175,8 @@ const start=(day*2+slot)*5;
 const ids=review?[...marked].sort((a,b)=>a-b):[0,1,2,3,4].map(i=>start+i);
 $('rev').textContent=`À réviser (${marked.size})`;$('rev').setAttribute('aria-pressed',review);
 if(review)document.querySelectorAll('#days button,#slots button').forEach(b=>b.setAttribute('aria-pressed',false));
-$('list').innerHTML=ids.map(n=>[D[n],n-start]).map(([v,k])=>`<article><h2>${v[6]}<span>leçon ${Math.floor((start+k)/5)+1}</span></h2><button class="say" data-v="${v[0]==='read'?'read, red, red':[v[0],v[2].replace(' / ',', '),v[4]].join(', ')}">🔊 Écouter</button><div class="f">${[['Base',0],['Prétérit',2],['Participe passé',4]].map(([t,i])=>`<div><small>${t}</small>${test?'<button class="hide">Voir</button>':''}<span ${test?'hidden':''}><b>${v[i]}</b><em>${v[i+1]}</em></span></div>`).join('')}</div>${test?'':`<p class="ex">${E[start+k][0]} <button class="say" data-v="${E[start+k][0]}" aria-label="Écouter la phrase">🔊</button><br><i>${E[start+k][1]}</i></p>`}<button class="mark" data-n="${start+k}" aria-pressed="${marked.has(start+k)}">${marked.has(start+k)?'★ À réviser':'☆ Marquer à réviser'}</button></article>`).join('');
-if(!ids.length)$('list').innerHTML='<p>Aucun verbe à réviser. Touche « ☆ Marquer à réviser » sous un verbe pour le retrouver ici.</p>';
+$('list').innerHTML=ids.map(n=>[D[n],n-start]).map(([v,k])=>`<article><h2>${test?'':v[0]+' - '}${v[6]}<span>leçon ${Math.floor((start+k)/5)+1}</span><button class="mark" data-n="${start+k}" aria-pressed="${marked.has(start+k)}" aria-label="À réviser">${marked.has(start+k)?'★':'☆'}</button></h2><button class="say" data-v="${v[0]==='read'?'read, red, red':[v[0],v[2].replace(' / ',', '),v[4]].join(', ')}">🔊 Écouter</button><div class="f">${[['Base',0],['Prétérit',2],['Participe passé',4]].map(([t,i])=>`<div><small>${t}</small>${test?'<button class="hide">Voir</button>':''}<span ${test?'hidden':''}><b>${v[i]}</b><em>${v[i+1]}</em></span></div>`).join('')}</div>${test?'':`<p class="ex">${E[start+k][0]} <button class="say" data-v="${E[start+k][0]}" aria-label="Écouter la phrase">🔊</button><br><i>${E[start+k][1]}</i></p>`}</article>`).join('');
+if(!ids.length)$('list').innerHTML='<p>Aucun verbe à réviser. Touche l’étoile ☆ à côté d’un verbe pour le retrouver ici.</p>';
 $('list').querySelectorAll('.mark').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;marked.has(n)?marked.delete(n):marked.add(n);try{localStorage.setItem('revoir',JSON.stringify([...marked]))}catch(e){}draw()});
 $('list').querySelectorAll('.hide').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
 $('list').querySelectorAll('.say').forEach(b=>b.onclick=()=>speak(b.dataset.v));
